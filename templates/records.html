@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Stored Student Registrations</h2>
+    {% if rows %}
+        <table>
+            <thead>
+                <tr><th>Student ID</th><th>Full Name</th><th>Email</th><th>Age</th><th>Module</th><th>Date</th></tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                <tr>
+                    <td>{{ row['student_id'] }}</td>
+                    <td>{{ row['full_name'] }}</td>
+                    <td>{{ row['email'] }}</td>
+                    <td>{{ row['age'] }}</td>
+                    <td>{{ row['module'] }}</td>
+                    <td>{{ row['reg_date'] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="empty-msg">No records found.</p>
+    {% endif %}
+</div>
+{% endblock %}

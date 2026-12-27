@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Welcome to the Student Course Registration System</h2>
+    <p>Register students for semester modules and view saved records stored in SQLite.</p>
+    <div class="actions">
+        <a class="btn" href="{{ url_for('register') }}">Go to Registration Form</a>
+        <a class="btn secondary" href="{{ url_for('records') }}">View Stored Records</a>
+    </div>
+</div>
+{% endblock %}
